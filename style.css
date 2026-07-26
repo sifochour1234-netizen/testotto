@@ -542,40 +542,39 @@ button { border: none; background: none; cursor: pointer; color: inherit; font: 
     opacity: 0.4;
 }
 
-/* Brand logos — far right */
+/* Brand logos — far right edge */
 .hero-brand-logos {
     position: absolute;
-    right: 3%;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 2%;
+    top: 18%;
     z-index: 8;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     pointer-events: none;
 }
 
 .hero-brand-logo {
-    font-family: var(--font-heading);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    opacity: 0.35;
-    text-shadow: 0 0 20px currentColor;
-    writing-mode: vertical-lr;
-    transition: opacity 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
 }
 
-.hero-brand-logos:hover .hero-brand-logo {
-    opacity: 0.6;
+.hero-brand-logo img {
+    height: 38px;
+    width: auto;
 }
 
-.hero-brand--nvidia { color: #76B900; }
-.hero-brand--amd { color: #ED1C24; }
-.hero-brand--ryzen { color: #FF6B00; }
-.hero-brand--intel { color: #0071C5C; }
+.hero-brand-logo img {
+    height: 38px;
+    width: auto;
+}
+
+.hero-brand--nvidia img { height: 38px; }
+.hero-brand--amd img { height: 36px; }
+.hero-brand--intel img { height: 8px; }
 
 /* ---------- BUTTONS ---------- */
 .btn {
@@ -2089,11 +2088,11 @@ a.footer-link:hover { color: var(--text); }
 
 .lang-ar .hero-brand-logos {
     right: auto;
-    left: 3%;
+    left: 2%;
 }
 
-.lang-ar .hero-brand-logo {
-    writing-mode: vertical-rl;
+.lang-ar .hero-brand-logo img {
+    transform: scaleX(-1);
 }
 
 .lang-ar .hero-buttons {
