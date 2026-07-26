@@ -542,6 +542,41 @@ button { border: none; background: none; cursor: pointer; color: inherit; font: 
     opacity: 0.4;
 }
 
+/* Brand logos — far right */
+.hero-brand-logos {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    pointer-events: none;
+}
+
+.hero-brand-logo {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.35;
+    text-shadow: 0 0 20px currentColor;
+    writing-mode: vertical-lr;
+    transition: opacity 0.5s;
+}
+
+.hero-brand-logos:hover .hero-brand-logo {
+    opacity: 0.6;
+}
+
+.hero-brand--nvidia { color: #76B900; }
+.hero-brand--amd { color: #ED1C24; }
+.hero-brand--ryzen { color: #FF6B00; }
+.hero-brand--intel { color: #0071C5C; }
+
 /* ---------- BUTTONS ---------- */
 .btn {
     display: inline-flex;
@@ -1706,6 +1741,10 @@ a.footer-link:hover { color: var(--text); }
         margin: 0 auto;
     }
 
+    .hero-brand-logos {
+        display: none;
+    }
+
     .hero-buttons .btn {
         justify-content: center;
         width: 100%;
@@ -1822,7 +1861,7 @@ a.footer-link:hover { color: var(--text); }
         background: linear-gradient(180deg, rgba(5,5,9,0.65) 0%, rgba(5,5,9,0.85) 50%, rgba(5,5,9,0.98) 100%);
     }
 
-    /* Arabic mobile */
+        /* Arabic mobile — force center everything */
     .lang-ar .hero-content {
         padding: 120px 20px 80px 24px;
         text-align: center;
@@ -1830,10 +1869,26 @@ a.footer-link:hover { color: var(--text); }
 
     .lang-ar .hero-buttons {
         justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 32px;
+    }
+
+    .lang-ar .hero-buttons .btn {
+        justify-content: center;
+        width: 100%;
     }
 
     .lang-ar .hero-trust {
-        justify-content: flex-end;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .lang-ar .hero-trust-item {
+        font-size: 11px;
     }
 
     .lang-ar .hero-img {
@@ -1844,15 +1899,6 @@ a.footer-link:hover { color: var(--text); }
     .lang-ar .hero-overlay {
         background: linear-gradient(180deg, rgba(5,5,9,0.65) 0%, rgba(5,5,9,0.85) 50%, rgba(5,5,9,0.98) 100%);
     }
-}
-
-@media (max-width: 380px) {
-    .hero-title { font-size: 30px; }
-    .hero-brands { font-size: 12px; letter-spacing: 2px; gap: 6px; }
-    .product-name { font-size: 15px; }
-    .price-amount { font-size: 26px; }
-    .promo-new-price { font-size: 28px; }
-    .reviews-summary-number { font-size: 38px; }
 }
 
 /* ---------- OVERLAY ---------- */
@@ -2041,12 +2087,21 @@ a.footer-link:hover { color: var(--text); }
     padding-right: 80px;
 }
 
+.lang-ar .hero-brand-logos {
+    right: auto;
+    left: 3%;
+}
+
+.lang-ar .hero-brand-logo {
+    writing-mode: vertical-rl;
+}
+
 .lang-ar .hero-buttons {
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .lang-ar .hero-trust {
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .lang-ar .hero-right-card {
@@ -2114,5 +2169,56 @@ a.footer-link:hover { color: var(--text); }
         height: 15px;
         margin-left: 4px;
         margin-right: 1px;
+    }
+
+/* ============================================
+   ARABIC MOBILE — FINAL OVERRIDES
+   Must be at the very end to win specificity
+   ============================================ */
+@media (max-width: 768px) {
+    .lang-ar .hero-content {
+        padding: 120px 20px 80px 24px !important;
+        text-align: center !important;
+    }
+
+    .lang-ar .hero-buttons {
+        justify-content: center !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 320px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-bottom: 32px !important;
+    }
+
+    .lang-ar .hero-buttons .btn {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    .lang-ar .hero-trust {
+        justify-content: center !important;
+        gap: 16px !important;
+    }
+
+    .lang-ar .hero-trust-item {
+        font-size: 11px !important;
+    }
+
+    .lang-ar .hero-img {
+        object-position: center !important;
+        animation: none !important;
+    }
+
+    .lang-ar .hero-overlay {
+        background: linear-gradient(180deg, rgba(5,5,9,0.65) 0%, rgba(5,5,9,0.85) 50%, rgba(5,5,9,0.98) 100%) !important;
+    }
+
+    .lang-ar .hero-right-card {
+        display: none !important;
+    }
+
+    .lang-ar .hero-side-line {
+        display: none !important;
     }
 }
